@@ -36,7 +36,6 @@ public class ProductController {
         if (product != null) {
             return new ResponseEntity<>(service.getProductsById(id), HttpStatus.OK);
         }
-
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 }
