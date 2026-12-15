@@ -26,18 +26,11 @@ const AddProduct = () => {
 
   const submitHandler = (event) => {
     event.preventDefault();
-    const payload = {
-      ...product,
-      price: product.price === "" ? 0 : Number(product.price),
-      stockQuantity: product.stockQuantity === "" ? 0: parseInt(product.stockQuantity, 10),
-    };
-
     const formData = new FormData();
-    
     formData.append("imageFile", image);
     formData.append(
       "product",
-      new Blob([JSON.stringify(payload)], { type: "application/json" })
+      new Blob([JSON.stringify(product)], { type: "application/json" })
     );
 
     axios

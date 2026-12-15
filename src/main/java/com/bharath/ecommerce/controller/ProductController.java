@@ -3,6 +3,7 @@ package com.bharath.ecommerce.controller;
 
 import com.bharath.ecommerce.model.Product;
 import com.bharath.ecommerce.service.ProductService;
+import org.hibernate.sql.Update;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,5 +63,18 @@ public class ProductController {
         return ResponseEntity.ok()
                 .contentType(MediaType.valueOf(product.getImageType()))
                 .body(imageFile);
+    }
+
+    @PutMapping("/product/{id}")
+    public ResponseEntity<String> updateProduct(@PathVariable("id") int productId,
+                                               @RequestPart Product product,
+                                                @RequestPart MultipartFile imageFile) {
+        try {
+            Product product1 = service.updateProduct(productId, product, imageFile);
+        } catch (IOException e) {
+            return new ResponseEntity<>("Failed t update", HttpStatus.BAD_REQUEST);
+        }
+
+        return new ResponseEntity<>("Updated", HttpStatus.OK);
     }
 }
