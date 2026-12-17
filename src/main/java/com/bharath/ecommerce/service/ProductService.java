@@ -41,4 +41,9 @@ public class ProductService {
     public void deleteProductByID(int productId) {
         repo.deleteById(productId);
     }
+
+    public List<Product> searchProducts(String keyword) {
+
+        return repo.searchKeyword(keyword);
+    }
 }
