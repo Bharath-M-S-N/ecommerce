@@ -77,4 +77,18 @@ public class ProductController {
 
         return new ResponseEntity<>("Updated", HttpStatus.OK);
     }
+
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity<String> deleteProductById(@PathVariable("id") int productId) {
+        Product product = service.getProductsById(productId);
+
+        if (product != null) {
+
+            service.deleteProductByID(productId);
+
+            return new ResponseEntity<>("Deleted", HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>("Product Id not found", HttpStatus.NOT_FOUND);
+        }
+    }
 }
